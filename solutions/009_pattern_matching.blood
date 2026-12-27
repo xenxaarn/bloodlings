@@ -1,0 +1,30 @@
+//
+// Goal: compute the area of a `Shape` with an exhaustive `match`.
+//
+// `match` expressions in Blood must cover every variant of the enum.
+// Observe the compiler error for the missing `.Empty` variant and add the arm
+// returning `0`.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Pattern matching)
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+namespace pattern_matching
+
+@derive(Copy)
+pub enum Shape {
+    Circle { r: u64 },
+    Rect { w: u64, h: u64 },
+    Empty,
+}
+
+pub fn area(s: Shape) -> u64 {
+    match s {
+        .Circle(r) => 3 * r * r,
+        .Rect { w, h } => w * h,
+        .Empty => 0,
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let a = area(.Rect { w: 2, h: 3 })
+    std.sys.Stdio.write_out("$a\n")?
+}

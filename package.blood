@@ -1,0 +1,4 @@
+Package {
+    name: "bloodlings"
+    unloaded: ["exercises/*.blood", "solutions/*.blood"]
+}

@@ -1,0 +1,16 @@
+//
+// Goal: build "hello, blood" from `name` and print it.
+//
+// Blood does not support `+` to concatenate `str` values.
+// Instead, use string interpolation (`"$name"` or `"${expr}"`) or `s.push(t)`.
+// Observe the compiler error on `+`, then fix the expression.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Types & ownership)
+// Ref: anomalyco/blood skills/blood/SKILL.md
+namespace strings
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let name = "blood"
+    let msg = "hello, " + name
+    std.sys.Stdio.write_out("$msg\n")?
+}

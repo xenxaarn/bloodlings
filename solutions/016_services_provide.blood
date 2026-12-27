@@ -1,0 +1,22 @@
+//
+// Goal: read a page size from disk and test it with an in-memory file system.
+//
+// Helpers that call `std.sys.Fs` must declare `needs { std.sys.Fs }` so callers
+// and tests can swap in `std.sys.MemFs` with `provide`.
+// Observe the `service_wiring` diagnostic and declare the service on `page_size`.
+//
+// Ref: anomalyco/blood README.md (Replace a service in a test)
+// Ref: anomalyco/blood docs/guide/effects.md (Services and provide)
+namespace services_provide
+
+fn page_size() -> u64 needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text("page_size.txt") ?? ""
+    std.num.parse_u64(text.trim()) ?? 25
+}
+
+test "read the page size from a file" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("page_size.txt", "50\n")?
+        assert page_size() == 50
+    }
+}

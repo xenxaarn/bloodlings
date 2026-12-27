@@ -1,0 +1,20 @@
+//
+// Goal: print a moved string together with its length.
+//
+// Once `msg` is passed with `move msg`, it cannot be read again unless
+// reassigned. Observe the `use_after_move` diagnostic on `msg.len()`, then
+// reorder the lines so `msg.len()` runs before the move.
+//
+// Ref: anomalyco/blood docs/guide/ownership.md (Rules)
+namespace ownership_move
+
+pub fn consume(move s: str) -> str {
+    s
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let msg: str = "hello"
+    let saved = consume(move msg)
+    let n = msg.len()
+    std.sys.Stdio.write_out("$saved $n\n")?
+}

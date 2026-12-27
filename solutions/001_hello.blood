@@ -1,0 +1,15 @@
+//
+// Goal: print "hello, blood" to stdout from `main`.
+//
+// In Blood, `std.sys.Stdio.write_out` can fail with `std.sys.IoError`.
+// Passing that failure out of `main` requires `?` at the call site.
+// Observe the compiler diagnostic when the failing call is left unhandled,
+// then fix the call so `blood run` prints the greeting.
+//
+// Ref: anomalyco/blood skills/blood/examples/hello.blood
+// Ref: anomalyco/blood docs/guide/effects.md
+namespace hello
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("hello, blood\n")?
+}

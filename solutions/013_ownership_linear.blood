@@ -1,0 +1,22 @@
+//
+// Goal: create a linear `Ticket`, consume it with `close_ticket`, and print its id.
+//
+// A `linear struct` must be consumed exactly once before its scope exits.
+// Observe the `linear_not_consumed` diagnostic when `ticket` is only borrowed
+// for `ticket.id`, then pass `move ticket` to `close_ticket`.
+//
+// Ref: anomalyco/blood docs/guide/ownership.md (Linear types)
+namespace ownership_linear
+
+pub linear struct Ticket { pub id: u64 }
+
+pub fn close_ticket(move t: Ticket) -> u64 {
+    let Ticket { id } = move t
+    id
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let ticket = Ticket { id: 7 }
+    let id = close_ticket(move ticket)
+    std.sys.Stdio.write_out("$id\n")?
+}

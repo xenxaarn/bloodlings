@@ -1,0 +1,19 @@
+//
+// Goal: convert an `i64` to a `u64` and print the result.
+//
+// Blood has no `as` cast operator. Use explicit conversion methods
+// such as `.to_u64()`. Observe the compiler error on `as` and fix it.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Generics & traits)
+// Ref: anomalyco/blood docs/guide/traps.md (Not here yet)
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+namespace numeric_types
+
+pub fn widen(x: i64) -> u64 {
+    x.to_u64()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let n = widen(7)
+    std.sys.Stdio.write_out("$n\n")?
+}

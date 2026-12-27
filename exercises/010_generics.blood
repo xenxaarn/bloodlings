@@ -1,0 +1,22 @@
+//
+// Goal: return the larger of two values using a generic `biggest` function.
+//
+// Calling `a.cmp(b)` requires `T` to satisfy `std.Ord`.
+// Observe the compiler error when `std.Ord` is missing from the bound list,
+// then add it alongside `std.Copy`.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Generics & traits)
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+namespace generics
+
+pub fn biggest<T: std.Copy>(move a: T, move b: T) -> T {
+    match a.cmp(b) {
+        .Less => b,
+        _ => a,
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let top = biggest<u64>(3, 9)
+    std.sys.Stdio.write_out("$top\n")?
+}

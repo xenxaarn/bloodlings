@@ -1,0 +1,19 @@
+//
+// Goal: compare two `Pair` structs with `==` and `!=` in a test.
+//
+// In Blood, `==` and `!=` dispatch through `std.Eq`. `@derive(std.Eq)`
+// generates the implementation at compile time. Observe the compiler error
+// when `std.Eq` is omitted from `@derive`, and add it.
+//
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+// Ref: anomalyco/blood docs/guide/language.md (Generics & traits)
+namespace derive_eq
+
+@derive(Copy, std.Eq)
+pub struct Pair { left: u64, right: u64 }
+
+test "structs compare by value" {
+    let p = Pair { left: 7, right: 3 }
+    assert p == p
+    assert p != Pair { left: 7, right: 4 }
+}

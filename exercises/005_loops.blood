@@ -1,0 +1,22 @@
+//
+// Goal: sum the integers from 0 through `n` using a stateful `loop`.
+//
+// In Blood, `continue(...)` must supply a value for every loop state variable
+// declared in `loop (...)`. Observe the `loop_arity_mismatch` diagnostic
+// when `continue` omits the accumulator, then pass the updated sum.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Loops)
+// Ref: anomalyco/blood docs/guide/traps.md (CLI and refusals)
+namespace loops
+
+pub fn sum_to(n: u64) -> u64 {
+    loop (i: u64 = 0, acc: u64 = 0) {
+        if i > n { break acc }
+        continue(i + 1)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let total = sum_to(4)
+    std.sys.Stdio.write_out("$total\n")?
+}

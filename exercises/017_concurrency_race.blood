@@ -1,0 +1,19 @@
+//
+// Goal: race two simulated requests deterministically so "replica" wins.
+//
+// `race` requires a `std.tasks.Tasks` provider. In tests, wrapping it in
+// `provide { std.tasks.Tasks.Deterministic }` runs sleeps in virtual time on
+// the VM (`blood test --engine vm`). Observe the missing-provider error and
+// provide `std.tasks.Tasks.Deterministic`.
+//
+// Ref: anomalyco/blood README.md (Race two requests)
+// Ref: anomalyco/blood docs/guide/concurrency.md
+namespace concurrency_race
+
+test "the faster replica responds first" {
+    let source = race {
+        { std.tasks.sleep(std.time.millis(40))?; "primary" },
+        { std.tasks.sleep(std.time.millis(10))?; "replica" },
+    }
+    assert source == "replica"
+}

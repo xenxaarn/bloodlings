@@ -1,0 +1,20 @@
+//
+// Goal: keep only even numbers in a `Vec<u64>` and print the count.
+//
+// Blood closure parameters are written `{ x => body }`, not `{ |x| body }`.
+// Observe the compiler error on the closure header and fix the syntax.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Functions, failures, closures)
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+namespace closures
+
+pub fn evens(move v: Vec<u64>) -> Vec<u64> {
+    v.retain { x => x % 2 == 0 }
+    v
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let nums: Vec<u64> = [1, 4, 6]
+    let kept = evens(move nums)
+    std.sys.Stdio.write_out("${kept.len()}\n")?
+}

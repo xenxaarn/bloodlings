@@ -1,0 +1,22 @@
+//
+// Goal: double inputs up to 100 and fail with `TooBig` above 100.
+//
+// A function that executes `fail TooBig { n }` must list `TooBig` in its
+// `fails { ... }` clause (placed after the return type).
+// Observe the `unhandled_failure` diagnostic and add `fails { TooBig }`.
+//
+// Ref: anomalyco/blood docs/guide/effects.md (Signatures, Failures)
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+namespace effects_fails
+
+@derive(Copy, std.Show)
+pub struct TooBig { n: u64 }
+
+pub fn checked(n: u64) -> u64 {
+    if n > 100 { fail TooBig { n } } else { n * 2 }
+}
+
+test "checked fails with TooBig" {
+    assert checked(5)? == 10
+    assert (checked(500) catch { TooBig { n } => n }) == 500
+}

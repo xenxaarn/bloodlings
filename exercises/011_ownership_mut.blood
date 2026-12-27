@@ -1,0 +1,20 @@
+//
+// Goal: increment `n` in place through a `mut` parameter.
+//
+// In Blood, parameter modes (`mut`, `move`) must be repeated at call sites
+// (dot receiver `mut` is automatic). Observe the compiler error when `bump(n)`
+// omits `mut`, and pass `mut n` explicitly.
+//
+// Ref: anomalyco/blood docs/guide/ownership.md (Call sites)
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+namespace ownership_mut
+
+pub fn bump(mut n: u64) {
+    n += 1
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let n: u64 = 1
+    bump(n)
+    std.sys.Stdio.write_out("$n\n")?
+}

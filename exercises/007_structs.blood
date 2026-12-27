@@ -1,0 +1,21 @@
+//
+// Goal: return a copy of `Point` shifted along `x`, keeping its original `y`.
+//
+// Blood struct update syntax (`Point { x: new_x, ..p }`) fills omitted fields
+// from an existing value. Observe the missing-field error in `moved` and fix it.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Types & ownership)
+// Ref: anomalyco/blood skills/blood/examples/tour.blood
+namespace structs
+
+@derive(Copy)
+pub struct Point { x: i64, y: i64 }
+
+pub fn moved(p: Point, dx: i64) -> Point {
+    Point { x: p.x + dx }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let p = moved(Point { x: 1, y: 2 }, 5)
+    std.sys.Stdio.write_out("${p.x},${p.y}\n")?
+}

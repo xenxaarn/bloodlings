@@ -1,0 +1,19 @@
+//
+// Goal: wrap a `u64` in `Option<u64>` and print the unwrapped value.
+//
+// Enum variants are never bare in Blood: write `.Some(n)` where the type
+// is known (or `Option.Some(n)` otherwise). Observe the `unbound_name` error
+// on `Some(n)` and fix it.
+//
+// Ref: anomalyco/blood docs/guide/language.md (Types & ownership)
+// Ref: anomalyco/blood docs/guide/traps.md (CLI and refusals)
+namespace enums
+
+pub fn wrap(n: u64) -> Option<u64> {
+    Some(n)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let v = wrap(42) ?? 0
+    std.sys.Stdio.write_out("$v\n")?
+}
