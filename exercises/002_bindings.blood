@@ -2,7 +2,7 @@
 // Goal: declare a counter, add 3 to it, and print the result.
 //
 // In Blood, `let` bindings are already mutable; there is no `let mut` syntax.
-// Observe the `syntax_error` caused by `let mut`, and fix the binding.
+// Observe the `old_syntax` error caused by `let mut`, and fix the binding.
 //
 // Ref: anomalyco/blood docs/guide/language.md (Types & ownership)
 // Ref: anomalyco/blood skills/blood/SKILL.md

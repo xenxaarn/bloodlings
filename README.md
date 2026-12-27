@@ -2,7 +2,7 @@
 
 Learn the [Blood](https://github.com/anomalyco/blood) programming language by fixing small broken programs. Follows the format of [Ziglings](https://codeberg.org/ziglings/exercises).
 
-> **Early pre-alpha notice:** Blood is early pre-alpha with no backward compatibility before 1.0. These exercises target the `dev` branch docs and examples around `v0.0.23`/`v0.0.24` (see [`VERIFICATION_NOTES.md`](VERIFICATION_NOTES.md)).
+> **Early pre-alpha notice:** Blood is early pre-alpha with no backward compatibility before 1.0. These exercises are tested on `v0.0.25` (see [`VERIFICATION_NOTES.md`](VERIFICATION_NOTES.md)).
 
 ## Prerequisites
 
@@ -76,7 +76,6 @@ bloodlings/
 │   └── verify.sh     # Stages each file in a temp package.blood and runs blood
 ├── manifest.json     # Ordered exercise index, commands, topics, and doc refs
 ├── package.blood     # Marks exercises/ and solutions/ unloaded at repo root
-├── .github/workflows/ci.yml
 ├── CONTRIBUTING.md
 ├── VERIFICATION_NOTES.md
 └── LICENSE

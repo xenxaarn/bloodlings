@@ -101,7 +101,14 @@ for ex in exercises:
         shutil.copyfile(src_path, os.path.join(tmp_dir, "main.blood"))
 
         cmd = ["blood", mode, *flags]
-        proc = subprocess.run(cmd, cwd=tmp_dir, capture_output=True, text=True)
+        proc = None
+        if mode == "test":
+            # `blood check` reports every refused definition; `blood test` can hide the root cause.
+            check = subprocess.run(["blood", "check"], cwd=tmp_dir, capture_output=True, text=True)
+            if check.returncode != 0:
+                cmd, proc = ["blood", "check"], check
+        if proc is None:
+            proc = subprocess.run(cmd, cwd=tmp_dir, capture_output=True, text=True)
 
         ok = False
         reason = ""
