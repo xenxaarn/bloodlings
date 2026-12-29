@@ -2,7 +2,7 @@
 
 Learn the [Blood](https://github.com/anomalyco/blood) programming language by fixing small broken programs. Follows the format of [Ziglings](https://codeberg.org/ziglings/exercises).
 
-> **Early pre-alpha notice:** Blood is early pre-alpha with no backward compatibility before 1.0. These exercises are tested on `v0.0.25` (see [`VERIFICATION_NOTES.md`](VERIFICATION_NOTES.md)).
+> **Early pre-alpha notice:** Blood is early pre-alpha with no backward compatibility before 1.0. These exercises are tested on `v0.0.26` (see [`VERIFICATION_NOTES.md`](VERIFICATION_NOTES.md)).
 
 ## Prerequisites
 
@@ -14,6 +14,8 @@ curl -fsSLO https://github.com/anomalyco/blood/raw/HEAD/tools/install/install.sh
 export PATH="$HOME/.blood/bin:$PATH"
 blood --version
 ```
+
+Blood also needs Clang 16+ (Debian/Ubuntu: `sudo apt install clang lld`).
 
 `scripts/verify.sh` also uses `python3` to read `manifest.json`.
 

@@ -1,6 +1,6 @@
 # Verification Notes
 
-Tested on Blood `0.0.25`, Linux x86-64.
+Tested on Blood `0.0.26`, Linux x86-64.
 
 - All 17 solutions pass.
 - All 17 exercises fail before being edited.
